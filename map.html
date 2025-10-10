@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Water Monitoring Sites Map</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    #map {
+      height: 90vh;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Water Monitoring Sites Map</h2>
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+  // Site data
+  const sites = [
+    {type: "Water Treatment Plant", id: "Site 1", lat: 32.29528, lon: -106.816, desc: "Monitors water leaving the Jacobs A. Hands Facility."},
+    {type: "Water Treatment Plant", id: "Site 2", lat: 31.65493, lon: -106.32, desc: "Monitors water leaving the Johnathan Rogers Facility."},
+    {type: "Water Treatment Plant", id: "Site 3", lat: 31.75289, lon: -106.494, desc: "Monitors water leaving the Robertson/Umbenhauer Facility."},
+    {type: "Water Treatment Plant", id: "Site 4", lat: 31.80523, lon: -106.329, desc: "Monitors water leaving the Kay Bailey Hutchinson Facility."},
+    {type: "Water Treatment Plant", id: "Site 5", lat: 31.9733, lon: -106.626, desc: "Monitors water leaving the Upper Valley Facility."},
+    {type: "Water Treatment Plant", id: "Site 6", lat: 31.70833, lon: -106.372, desc: "Monitors water leaving the North Plant Facility."},
+    {type: "Water Treatment Plant", id: "Site 7", lat: 31.51833, lon: -106.246, desc: "Monitors water leaving the South Plant Facility."},
+    {type: "Water Treatment Plant", id: "Site 8", lat: 31.65527, lon: -106.444, desc: "Monitors water leaving the Valle del Juarez Facility."},
+    {type: "Water Treatment Plant", id: "Site 9", lat: 29.54602, lon: -104.318, desc: "Monitors water leaving the Presidio Treatment Facility."},
+    {type: "Reservoir", id: "Site 10", lat: 32.49663, lon: -106.924, desc: "Monitors standing water upstream of the Leasburg Diversion Dam."},
+    {type: "Reservoir", id: "Site 11", lat: 31.7842, lon: -106.528, desc: "Monitors standing water upstream of the Leasburg Diversion Dam."},
+    {type: "Reservoir", id: "Site 12", lat: 31.761, lon: -106.51, desc: "Monitors standing water upstream of the American Diversion Dam."},
+    {type: "Reservoir", id: "Site 13", lat: 31.65843, lon: -106.329, desc: "Monitors standing water upstream of the International Diversion Dam."},
+    {type: "Reservoir", id: "Site 14", lat: 32.4243, lon: -106.872, desc: "Monitors standing water upstream of the Riverside Diversion Dam."},
+    {type: "River", id: "Site 15", lat: 32.03696, lon: -106.656, desc: "Monitors free-flowing segment of the Rio Grande/Rio Bravo River."},
+    {type: "River", id: "Site 16", lat: 31.7501, lon: -106.414, desc: "Monitors free-flowing segment of the Rio Grande/Rio Bravo River."},
+    {type: "River", id: "Site 17", lat: 31.27376, lon: -105.855, desc: "Monitors free-flowing segment of the Rio Grande/Rio Bravo River."},
+    {type: "River", id: "Site 18", lat: 30.75247, lon: -105.154, desc: "Monitors free-flowing segment of the Rio Grande/Rio Bravo River."},
+    {type: "River", id: "Site 19", lat: 29.60787, lon: -104.456, desc: "Monitors free-flowing segment of the Rio Grande/Rio Bravo River."}
+  ];
+
+  // Initialize map centered roughly in the middle of all points
+  const map = L.map('map').setView([31.5, -106.3], 7);
+
+  // Add OpenStreetMap tiles
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Add markers
+  sites.forEach(site => {
+    const popupContent = `<strong>${site.type}</strong><br>${site.id}<br>${site.desc}`;
+    L.marker([site.lat, site.lon]).addTo(map).bindPopup(popupContent);
+  });
+</script>
+
+</body>
+</html>
